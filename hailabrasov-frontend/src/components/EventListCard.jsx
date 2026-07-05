@@ -1,0 +1,121 @@
+import { MapPin, Star } from "lucide-react";
+import { Link } from "react-router-dom";
+
+const formatDateRange = (startStr, endStr) => {
+  if (!startStr) return null;
+  try {
+    const d1 = new Date(startStr);
+    if (isNaN(d1.getTime())) return startStr;
+
+    if (!endStr) {
+      return d1.toLocaleDateString("ro-RO", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+    }
+
+    const d2 = new Date(endStr);
+    if (isNaN(d2.getTime()))
+      return d1.toLocaleDateString("ro-RO", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+
+    if (d1.getTime() === d2.getTime()) {
+      return d1.toLocaleDateString("ro-RO", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+    }
+
+    if (
+      d1.getMonth() === d2.getMonth() &&
+      d1.getFullYear() === d2.getFullYear()
+    ) {
+      return `${d1.getDate()} - ${d2.getDate()} ${d1.toLocaleDateString("ro-RO", { month: "long", year: "numeric" })}`;
+    }
+
+    if (d1.getFullYear() === d2.getFullYear()) {
+      return `${d1.getDate()} ${d1.toLocaleDateString("ro-RO", { month: "long" })} - ${d2.getDate()} ${d2.toLocaleDateString("ro-RO", { month: "long", year: "numeric" })}`;
+    }
+
+    return `${d1.toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" })} - ${d2.toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" })}`;
+  } catch {
+    return startStr;
+  }
+};
+
+const EventListCard = ({
+  id,
+  name,
+  date,
+  startDate,
+  start_date,
+  endDate,
+  end_date,
+  location,
+  category,
+  reviewAvg,
+  description,
+  image,
+}) => {
+  const finalStart = startDate || start_date || date;
+  const finalEnd = endDate || end_date;
+  const displayDate = formatDateRange(finalStart, finalEnd) || "În curând";
+
+  return (
+    <Link to={`/eveniment/${id}`} className="block h-full group">
+      <div className="flex flex-col h-full bg-white rounded-3xl overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100">
+        <div className="relative h-52 overflow-hidden shrink-0">
+          <img
+            src={
+              image || "imgs/untold-festival-homepage-favourites-gallery.jpg"
+            }
+            alt={name}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+
+          <div className="absolute top-4 left-4">
+            <span className="bg-[#2F7A45] text-white text-sm font-semibold px-4 py-1.5 rounded-full tracking-wide">
+              {category}
+            </span>
+          </div>
+
+          <div className="absolute top-4 right-4 bg-white rounded-full px-3 py-1.5 flex items-center gap-1 shadow-md">
+            <Star className="h-4 w-4 text-amber-400 fill-amber-400" />
+            <span className="text-sm font-bold text-gray-800">
+              {reviewAvg || "4.7"}
+            </span>
+          </div>
+        </div>
+
+        <div className="p-6 flex flex-col flex-1 justify-between text-left bg-white">
+          <div>
+            <h3 className="text-xl font-bold text-[#9A4612] mb-2 line-clamp-1 tracking-tight">
+              {name}
+            </h3>
+            <p className="text-gray-600 text-sm leading-relaxed line-clamp-2">
+              {description ||
+                "Descrierea completă a acestui eveniment poate fi consultată pe pagina dedicată."}
+            </p>
+          </div>
+
+          <div className="flex items-center justify-between pt-4 mt-5 border-t border-gray-50">
+            <div className="flex items-center gap-1.5 text-gray-500 text-sm">
+              <MapPin className="h-4 w-4 text-gray-400 shrink-0" />
+              <span className="line-clamp-1 font-medium">{location}</span>
+            </div>
+            <span className="text-[#9A4612] font-bold text-sm shrink-0 text-right">
+              {displayDate}
+            </span>
+          </div>
+        </div>
+      </div>
+    </Link>
+  );
+};
+
+export default EventListCard;
