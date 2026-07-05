@@ -3,20 +3,12 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 import os
+from helpers import login_as
 
 img_def = os.path.abspath("img_def.png")
 
-def test_logare_organizator(driver):
-    driver.get("http://localhost:5173/autentificare")
-    email_input = driver.find_element(By.NAME, "email")
-    password_input = driver.find_element(By.NAME, "password")
-    submit_button = driver.find_element(By.CSS_SELECTOR, "button[type='submit']")
-    
-    email_input.send_keys("test@organizator.com")
-    password_input.send_keys("ionutradu")
-    submit_button.click()
-    
-    assert "localhost:5173" in driver.current_url
+def test_adaugare_eveniment(driver):
+    login_as(driver, "test@organizator.com", "ionutradu")
     
     wait = WebDriverWait(driver, 5)
     wait.until(EC.element_to_be_clickable((By.LINK_TEXT, "Adaugă Eveniment"))).click()
