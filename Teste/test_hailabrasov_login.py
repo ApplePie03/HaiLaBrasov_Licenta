@@ -17,5 +17,5 @@ def test_hailabrasov_login(driver):
     
     assert "/" in driver.current_url, f"Logarea a esuat"
     print("S-a efectuat logarea cu succes")
-    driver.save_screenshot("Logare_succes.png")
+
     

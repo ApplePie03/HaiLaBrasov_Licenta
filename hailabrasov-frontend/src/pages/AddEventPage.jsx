@@ -58,6 +58,7 @@ const AddEventPage = () => {
     <div className="min-h-screen bg-[#FFFBF4]">
       {notification && (
         <div
+          id="notification"
           className={`fixed top-24 left-1/2 -translate-x-1/2 z-50 px-6 py-4 rounded-xl shadow-2xl text-white font-bold text-center w-[90%] max-w-lg ${
             notification.type === "success" ? "bg-[#2F7A45]" : "bg-red-600"
           }`}
